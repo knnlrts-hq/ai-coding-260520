@@ -3,5 +3,6 @@ node_modules/
 package.json
 package-lock.json
 docs/screenshots/
-docs/*.pdf
+_previews/
+*.pdf
 .DS_Store
