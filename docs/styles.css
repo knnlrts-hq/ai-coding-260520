@@ -1,0 +1,392 @@
+/* Vibes Are Not A Strategy — playful, sharp, witty. */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap');
+
+:root {
+  --background-color: #FAF7F2;
+  --section-divider-bg: #1A1A1A;
+
+  --heading-font: "Space Grotesk", Helvetica, sans-serif;
+  --body-font: "Inter", Helvetica, sans-serif;
+  --mono-font: "JetBrains Mono", monospace;
+  --base-font-size: 32px;
+  --text-size: 17pt;
+  --h1-size: 52pt;
+  --h2-size: 38pt;
+  --h3-size: 24pt;
+  --footnote-size: 11pt;
+
+  --primary-color: #E33737;        /* danger / problem */
+  --secondary-color: #FFB627;      /* highlight / prescription */
+  --accent-color: #277884;         /* calm / solution */
+  --text-color: #1A1A1A;
+  --muted-color: #6B6B6B;
+  --line-color: #1A1A1A;
+  --panel-bg: #FFFFFF;
+  --panel-border: #1A1A1A;
+
+  --slide-padding: 70px;
+  --slide-padding-top: 50px;
+  --content-gap: 26px;
+
+  --box-radius: 4px;
+}
+
+.reveal {
+  font-family: var(--body-font);
+  font-size: var(--base-font-size);
+}
+
+.reveal strong,
+.reveal b { font-weight: 700; }
+
+.reveal-viewport { background-color: var(--background-color); }
+
+.reveal-viewport.is-section-divider .slide-background.present {
+  background-color: var(--section-divider-bg) !important;
+}
+
+.reveal h1, .reveal h2, .reveal h3, .reveal h4, .reveal h5, .reveal h6 {
+  font-family: var(--heading-font);
+  text-transform: none;
+  color: var(--text-color);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.reveal h1 { font-size: var(--h1-size); }
+.reveal h2 { font-size: var(--h2-size); margin-bottom: 0; }
+.reveal h3 { font-size: var(--h3-size); }
+
+.reveal p, .reveal li, .reveal td, .reveal th, .reveal blockquote {
+  font-size: var(--text-size);
+  color: var(--text-color);
+  line-height: 1.45;
+}
+
+/* Lists — square markers for a sharper feel */
+.reveal ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 15px 0;
+}
+
+.reveal ul li {
+  position: relative;
+  padding-left: 28px;
+  margin-bottom: 10px;
+}
+
+.reveal ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 12px;
+  height: 12px;
+  background: var(--primary-color);
+  border-radius: 0;
+}
+
+.reveal ul ul li::before {
+  background: var(--muted-color);
+  width: 8px;
+  height: 8px;
+}
+
+.reveal blockquote p { font-size: inherit; }
+
+/* Slide layout */
+.reveal .slides section {
+  height: 100%;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: var(--slide-padding-top) var(--slide-padding) var(--slide-padding) var(--slide-padding) !important;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.reveal .slides section.stack { padding: 0 !important; }
+
+.reveal .slides section > .content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: var(--content-gap);
+  text-align: left;
+}
+
+.reveal .slides section > .footnote {
+  position: absolute;
+  bottom: 18px;
+  left: var(--slide-padding);
+  right: var(--slide-padding);
+  font-size: var(--footnote-size);
+  color: var(--muted-color);
+  font-family: var(--mono-font);
+}
+
+/* Section dividers — dark, dramatic */
+.reveal .slides section.section-divider {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center;
+  color: #FAF7F2 !important;
+}
+
+.reveal .slides section.section-divider h1 {
+  font-size: 72pt;
+  text-align: center;
+  color: #FAF7F2;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.reveal .slides section.section-divider p {
+  font-size: 20pt;
+  color: var(--secondary-color);
+  font-family: var(--mono-font);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin-top: 24px;
+}
+
+.reveal .slides section.section-divider .part-tag {
+  display: inline-block;
+  font-family: var(--mono-font);
+  font-size: 14pt;
+  color: var(--secondary-color);
+  border: 2px solid var(--secondary-color);
+  padding: 6px 16px;
+  margin-bottom: 30px;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+}
+
+/* Text utilities */
+.text-lg { font-size: 20pt !important; }
+.text-xl { font-size: 24pt !important; }
+.text-2xl { font-size: 30pt !important; }
+.text-3xl { font-size: 38pt !important; }
+.text-4xl { font-size: 48pt !important; }
+.text-mega { font-size: 96pt !important; line-height: 1; letter-spacing: -0.04em; }
+
+.text-muted { color: var(--muted-color) !important; }
+.text-center { text-align: center !important; }
+.text-uppercase { text-transform: uppercase; letter-spacing: 0.12em; }
+.font-light { font-weight: 300; }
+.font-bold { font-weight: 700; }
+.font-mono { font-family: var(--mono-font) !important; }
+.text-red { color: var(--primary-color) !important; }
+.text-gold { color: var(--secondary-color) !important; }
+.text-teal { color: var(--accent-color) !important; }
+
+/* Highlighter — bright yellow background behind important words */
+.hl {
+  background: linear-gradient(180deg, transparent 55%, var(--secondary-color) 55%);
+  padding: 0 4px;
+}
+
+/* Strike-through */
+.strike { text-decoration: line-through; text-decoration-color: var(--primary-color); text-decoration-thickness: 4px; }
+
+/* Pull quote */
+.reveal blockquote {
+  border-left: 6px solid var(--primary-color);
+  padding-left: 24px;
+  margin: 20px 0;
+  font-style: normal;
+  background: none;
+  box-shadow: none;
+  width: 100%;
+  max-width: none;
+  font-family: var(--mono-font);
+  font-size: 22pt;
+  line-height: 1.35;
+}
+
+.reveal blockquote cite {
+  display: block;
+  margin-top: 14px;
+  font-style: normal;
+  font-family: var(--body-font);
+  font-size: 13pt;
+  color: var(--muted-color);
+}
+
+/* Title slide */
+.title-slide {
+  align-items: flex-start !important;
+  justify-content: center !important;
+}
+
+.title-slide h1 {
+  font-size: 108pt;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  margin-bottom: 24px;
+}
+
+.title-slide .subtitle {
+  font-family: var(--mono-font);
+  font-size: 18pt;
+  color: var(--muted-color);
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+}
+
+.title-slide .credit {
+  position: absolute;
+  bottom: 36px;
+  left: var(--slide-padding);
+  right: var(--slide-padding);
+  font-family: var(--mono-font);
+  font-size: 12pt;
+  color: var(--muted-color);
+}
+
+/* Stat cards / panels */
+.panel {
+  background: var(--panel-bg);
+  border: 3px solid var(--panel-border);
+  border-radius: var(--box-radius);
+  padding: 22px 26px;
+  position: relative;
+}
+
+.panel-red    { border-color: var(--primary-color); }
+.panel-gold   { border-color: var(--secondary-color); background: #FFF6E0; }
+.panel-teal   { border-color: var(--accent-color); }
+.panel-dark   { background: #1A1A1A; color: #FAF7F2; border-color: #1A1A1A; }
+.panel-dark p, .panel-dark li { color: #FAF7F2; }
+
+.stat-number {
+  font-family: var(--heading-font) !important;
+  font-size: 64pt !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  color: var(--primary-color);
+  letter-spacing: -0.03em;
+  margin: 0 !important;
+}
+.stat-label {
+  font-family: var(--mono-font);
+  font-size: 12pt;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--muted-color);
+  margin-top: 6px;
+}
+
+/* Stamp / chip */
+.stamp {
+  display: inline-block;
+  background: var(--primary-color);
+  color: #FAF7F2;
+  font-family: var(--mono-font);
+  font-size: 13pt;
+  padding: 4px 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  transform: rotate(-2deg);
+}
+.stamp-gold { background: var(--secondary-color); color: #1A1A1A; }
+.stamp-teal { background: var(--accent-color); }
+
+/* Two-tone formula bits */
+.formula {
+  font-family: var(--mono-font);
+  font-size: 36pt;
+  text-align: center;
+  margin: 24px 0;
+  letter-spacing: -0.01em;
+}
+.formula .op { color: var(--muted-color); margin: 0 14px; }
+.formula .lhs { color: var(--text-color); }
+.formula .rhs { color: var(--primary-color); font-weight: 700; }
+
+/* Checklist (Are You The Slop Factory) */
+.checklist {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.checklist li {
+  position: relative;
+  padding: 12px 0 12px 48px !important;
+  border-bottom: 1px dashed #CCC;
+  font-size: 18pt;
+}
+.checklist li::before {
+  content: '\2610' !important;
+  background: none !important;
+  width: auto !important;
+  height: auto !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 8px !important;
+  font-family: var(--mono-font);
+  font-size: 26pt;
+  color: var(--primary-color);
+  border-radius: 0 !important;
+}
+
+/* Marquee-style big label */
+.big-label {
+  display: inline-block;
+  background: var(--text-color);
+  color: var(--background-color);
+  font-family: var(--mono-font);
+  font-size: 13pt;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  padding: 6px 14px;
+  margin-bottom: 18px;
+}
+
+/* Before/After comparison */
+.comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.comparison .cell {
+  padding: 18px 22px;
+  border-radius: 4px;
+}
+.comparison .before {
+  background: #FFEDED;
+  border: 3px solid var(--primary-color);
+}
+.comparison .after {
+  background: #FFF6E0;
+  border: 3px solid var(--secondary-color);
+}
+.comparison h3 {
+  margin-top: 0;
+  font-family: var(--mono-font);
+  font-size: 13pt;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+/* Big number callout */
+.big-callout {
+  font-family: var(--heading-font) !important;
+  font-size: 180pt !important;
+  font-weight: 700 !important;
+  line-height: 0.85 !important;
+  color: var(--primary-color) !important;
+  letter-spacing: -0.05em !important;
+  margin: 0 !important;
+}
+
+/* Tape / sticker accent rotated */
+.tape {
+  display: inline-block;
+  transform: rotate(-1.5deg);
+}

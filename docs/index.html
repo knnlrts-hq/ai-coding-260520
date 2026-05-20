@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vibes Are Not A Strategy</title>
+
+  <!-- Reveal.js core -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Chart.js for data visualization -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <section id="title" class="title-slide" data-background-color="#FAF7F2">
+        <div style="margin-top: 40px;">
+          <p class="subtitle" style="margin-bottom: 24px;">A field guide to AI coding slop</p>
+          <h1>Vibes Are<br>Not A<br><span style="color: #E33737;">Strategy</span><span style="color: #FFB627;">.</span></h1>
+        </div>
+        <p class="credit">A remix of two essays you should have already read &nbsp;//&nbsp; James Shore &middot; Mario Zechner</p>
+      </section>
+
+      <section id="the-pitch">
+        <span class="big-label">The pitch</span>
+        <h2>Your AI is writing checks<br>your codebase <span class="text-red">can&rsquo;t cash</span>.</h2>
+        <div class="content">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 10px;">
+            <div class="panel panel-red">
+              <p class="text-lg"><strong>This week</strong></p>
+              <p class="text-xl">+8,000 lines.<br>Three new services.<br>A vector database (just in case).</p>
+            </div>
+            <div class="panel panel-dark">
+              <p class="text-lg"><strong>Six months from now</strong></p>
+              <p class="text-xl">Nobody knows what it does.<br>Tests are vibes.<br>You&rsquo;re the only one who can ship.</p>
+            </div>
+          </div>
+          <p class="text-lg text-center text-muted" style="margin-top: 28px;">Two essays. One uncomfortable truth.</p>
+        </div>
+      </section>
+
+      <section id="who-this-is-for">
+        <span class="big-label">Are you in the room with us right now?</span>
+        <h2>The <span class="hl">wrong</span> question.</h2>
+        <div class="content">
+          <div class="comparison" style="margin-top: 8px;">
+            <div class="cell before">
+              <h3>What people ask</h3>
+              <p class="text-2xl"><em>&ldquo;What can we build<br>with this stack?&rdquo;</em></p>
+              <p class="text-muted">(Then they reach for Kafka.)</p>
+            </div>
+            <div class="cell after">
+              <h3>What they should ask</h3>
+              <p class="text-2xl"><em>&ldquo;Which tool fits<br>this problem?&rdquo;</em></p>
+              <p class="text-muted">(Then they reach for a Postgres table.)</p>
+            </div>
+          </div>
+          <p class="text-xl text-center" style="margin-top: 28px;">An LLM will happily help you do <strong class="text-red">either</strong>.<br>That&rsquo;s the problem.</p>
+        </div>
+      </section>
+
+      <section id="part-1" class="section-divider" data-state="is-section-divider">
+        <span class="part-tag">Part 1 of 4</span>
+        <h1>The math<br>doesn&rsquo;t vibe.</h1>
+        <p>James Shore did the spreadsheet so you don&rsquo;t have to.</p>
+      </section>
+
+      <section id="every-line-is-a-liability">
+        <span class="big-label">Setup</span>
+        <h2>Every line of code is a <span class="text-red">liability</span>.</h2>
+        <div class="content">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+            <div>
+              <p class="text-xl">Code isn&rsquo;t an asset that sits on the shelf. It&rsquo;s a pet.</p>
+              <ul>
+                <li>It needs feeding (dependency upgrades)</li>
+                <li>It poops (bugs, regressions)</li>
+                <li>It dies (rewrites)</li>
+                <li>It expects you to remember its name</li>
+              </ul>
+            </div>
+            <div class="panel panel-gold">
+              <p class="text-lg"><strong>Shore&rsquo;s ballpark, per month of dev:</strong></p>
+              <p class="text-3xl text-red" style="margin: 8px 0 0;">~10 days</p>
+              <p class="stat-label">of maintenance in year 1</p>
+              <p class="text-3xl text-red" style="margin: 16px 0 0;">~5 days / yr</p>
+              <p class="stat-label">forever after</p>
+            </div>
+          </div>
+        </div>
+        <p class="footnote">jamesshore.com &middot; &ldquo;You need AI that reduces your maintenance costs&rdquo;</p>
+      </section>
+
+      <section id="death-spiral" style="display: flex; flex-direction: column; height: 100%;">
+        <span class="big-label">The death spiral</span>
+        <h2>How much of your team is actually <em>shipping</em>?</h2>
+        <div style="flex: 1; position: relative; min-height: 0; margin-top: 18px;">
+          <canvas data-chart="line">
+          <!--
+          {
+            "data": {
+              "labels": ["Year 0", "Year 1", "Year 2", "Year 3", "Year 4", "Year 5", "Year 6", "Year 7", "Year 8", "Year 9", "Year 10"],
+              "datasets": [
+                {
+                  "label": "% time spent on new features",
+                  "data": [100, 78, 62, 49, 39, 31, 25, 20, 16, 14, 12.5],
+                  "borderColor": "#E33737",
+                  "backgroundColor": "rgba(227, 55, 55, 0.15)",
+                  "borderWidth": 4,
+                  "tension": 0.3,
+                  "fill": true,
+                  "pointRadius": 5,
+                  "pointBackgroundColor": "#E33737"
+                }
+              ]
+            },
+            "options": {
+              "maintainAspectRatio": false,
+              "plugins": {
+                "legend": { "labels": { "font": { "size": 14 } } },
+                "tooltip": { "enabled": false }
+              },
+              "scales": {
+                "y": { "min": 0, "max": 100, "title": { "display": true, "text": "% capacity for new work", "font": { "size": 14 } } },
+                "x": { "title": { "display": true, "text": "Time since project began", "font": { "size": 14 } } }
+              }
+            }
+          }
+          -->
+          </canvas>
+        </div>
+        <p class="text-center text-muted" style="margin-top: 8px;">Without intervention, you cross 50% maintenance at ~year 2.5. A decade in, you&rsquo;re running on fumes.</p>
+        <p class="footnote">Model: Shore, with crowd-estimated maintenance load</p>
+      </section>
+
+      <section id="the-multiplication">
+        <span class="big-label">The bad news (with arithmetic)</span>
+        <h2>Now plug AI into that curve.</h2>
+        <div class="content">
+          <p class="text-xl">If AI doubles your <strong>output</strong> <em>and</em> doubles your <strong>maintenance</strong>&hellip;</p>
+          <div class="formula">
+            <span class="lhs">2&times;</span><span class="op">output</span><span class="lhs">&times;</span><span class="op">2&times;</span><span class="lhs">maintenance</span><span class="op">=</span><span class="rhs">4&times;</span><span class="op">the bill</span>
+          </div>
+          <div class="panel panel-red" style="margin-top: 14px;">
+            <p class="text-xl"><strong>Shore&rsquo;s punchline:</strong> the gains evaporate in about <span class="hl">5 months</span>. Then you&rsquo;re permanently <em>worse off</em> than if you&rsquo;d never plugged it in.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="no-going-back">
+        <span class="big-label">Plot twist</span>
+        <h2>Cancelling the subscription <span class="strike">fixes</span> doesn&rsquo;t fix it.</h2>
+        <div class="content">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 8px;">
+            <div class="panel panel-dark">
+              <p class="text-xl"><strong>Month 1</strong></p>
+              <p class="text-lg">&ldquo;Wow, look at all this velocity!&rdquo;</p>
+            </div>
+            <div class="panel panel-dark">
+              <p class="text-xl"><strong>Month 6</strong></p>
+              <p class="text-lg">&ldquo;Why is everything so slow?&rdquo;</p>
+            </div>
+            <div class="panel panel-dark">
+              <p class="text-xl"><strong>Month 12</strong></p>
+              <p class="text-lg">&ldquo;Let&rsquo;s turn off Copilot for a month.&rdquo;</p>
+            </div>
+            <div class="panel panel-red">
+              <p class="text-xl"><strong>Month 13</strong></p>
+              <p class="text-lg">&ldquo;Why is everything <em>still</em> so slow?&rdquo;</p>
+            </div>
+          </div>
+          <p class="text-xl text-center" style="margin-top: 26px;">The slop you generated last year doesn&rsquo;t care that you cancelled. It&rsquo;s in production. It&rsquo;s yours. <span class="text-red"><strong>Forever.</strong></span></p>
+        </div>
+      </section>
+
+      <section id="real-productivity">
+        <span class="big-label">The reframe</span>
+        <h2>Real AI productivity isn&rsquo;t<br><span class="text-muted strike">more code</span>.</h2>
+        <div class="content">
+          <p class="text-xl">It&rsquo;s code that costs <span class="hl">half as much to maintain</span>&hellip; while doing the same job.</p>
+          <blockquote style="margin-top: 22px;">
+            If you double your output and your cost of maintaining that output, two times two means you&rsquo;ve <strong>quadrupled</strong> your maintenance costs.
+            <cite>&mdash; James Shore</cite>
+          </blockquote>
+          <p class="text-lg text-muted" style="margin-top: 18px;"><i class="fa-solid fa-circle-question"></i> &nbsp;Ask your AI vendor what their maintenance multiplier is. Watch them blink.</p>
+        </div>
+      </section>
+
+      <section id="part-2" class="section-divider" data-state="is-section-divider">
+        <span class="part-tag">Part 2 of 4</span>
+        <h1>Beautiful<br>shit flowers.</h1>
+        <p>Mario Zechner names what your codebase is becoming.</p>
+      </section>
+
+      <section id="compounding-errors">
+        <span class="big-label">Problem #1 &middot; No learning</span>
+        <h2>Humans learn. Agents <span class="text-red">repeat</span>.</h2>
+        <div class="content">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 8px;">
+            <div class="panel panel-teal">
+              <p class="stamp stamp-teal">human</p>
+              <p class="text-lg" style="margin-top: 14px;">Breaks production once.<br>Carries the shame to the grave.<br>Never does <em>that</em> again.</p>
+            </div>
+            <div class="panel panel-red">
+              <p class="stamp">agent</p>
+              <p class="text-lg" style="margin-top: 14px;">Makes the same wrong abstraction in 14 places before lunch. Tomorrow: 15.</p>
+            </div>
+          </div>
+          <p class="text-xl text-center" style="margin-top: 26px;">Every booboo is a fresh booboo. <strong>Forever.</strong></p>
+        </div>
+      </section>
+
+      <section id="no-bottleneck" class="text-center">
+        <span class="big-label" style="margin: 0 auto;">The bottleneck was load-bearing</span>
+        <h2 style="text-align: center;">A human cannot ship</h2>
+        <div class="content" style="align-items: center;">
+          <p class="big-callout">20,000</p>
+          <p class="text-3xl" style="margin-top: -8px;">lines of code before lunch.</p>
+          <p class="text-xl text-muted" style="margin-top: 20px;">Your fingers are a feature, not a bug.<br>They&rsquo;re the only quality gate that has been working for fifty years.</p>
+          <blockquote style="margin-top: 24px; text-align: left;">
+            With an orchestrated army of agents, there is no bottleneck.
+            <cite>&mdash; Mario Zechner</cite>
+          </blockquote>
+        </div>
+      </section>
+
+      <section id="merchants-of-complexity">
+        <span class="big-label">Problem #2 &middot; Cargo-cult complexity</span>
+        <h2>The merchants of <span class="text-red">learned complexity</span>.</h2>
+        <div class="content">
+          <p class="text-xl">Agents make <strong>local</strong> decisions on a <strong>global</strong> codebase. The result is industry best-practices&trade; soup.</p>
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 18px;">
+            <div class="panel"><p class="text-lg"><i class="fa-solid fa-layer-group text-red"></i> &nbsp;A factory for a thing used once</p></div>
+            <div class="panel"><p class="text-lg"><i class="fa-solid fa-copy text-red"></i> &nbsp;Three implementations of the same helper</p></div>
+            <div class="panel"><p class="text-lg"><i class="fa-solid fa-cube text-red"></i> &nbsp;A microservice for two endpoints</p></div>
+            <div class="panel"><p class="text-lg"><i class="fa-solid fa-diagram-project text-red"></i> &nbsp;An event bus to call a function</p></div>
+          </div>
+          <p class="text-xl text-center" style="margin-top: 22px;">Enterprise Java took 15 years to get this bad.<br>Your agent did it on <strong>Tuesday</strong>.</p>
+        </div>
+      </section>
+
+      <section id="low-recall">
+        <span class="big-label">Problem #3 &middot; Agents don&rsquo;t read</span>
+        <h2>&ldquo;I couldn&rsquo;t find anything, so I made a new one.&rdquo;</h2>
+        <div class="content">
+          <p class="text-xl">Agentic search has <strong class="text-red">low recall</strong>. They sample your codebase like a tourist sampling tapas: enthusiastically, partially, and confidently wrong about what they tried.</p>
+          <div style="display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px; align-items: center; margin-top: 22px;">
+            <div class="panel panel-teal text-center">
+              <p class="text-lg" style="margin: 0;"><strong>What exists</strong></p>
+              <p class="font-mono text-lg" style="margin: 8px 0 0;">utils/format-date.ts</p>
+            </div>
+            <p class="text-3xl text-red font-mono">&rarr;</p>
+            <div class="panel panel-red text-center">
+              <p class="text-lg" style="margin: 0;"><strong>What ships</strong></p>
+              <p class="font-mono text-lg" style="margin: 8px 0 0;">helpers/dates/v2/format.ts<br><span class="text-muted">+ 3 more variants</span></p>
+            </div>
+          </div>
+          <p class="text-xl text-center" style="margin-top: 22px;">A beautiful shit flower, blooming.</p>
+        </div>
+      </section>
+
+      <section id="trust-collapse">
+        <span class="big-label">The compounding finale</span>
+        <h2>The trust collapse, in three acts.</h2>
+        <div class="content">
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-top: 8px;">
+            <div class="panel panel-gold">
+              <p class="stat-number" style="color: var(--secondary-color);">1</p>
+              <p class="text-lg" style="margin-top: 8px;"><strong>You stop trusting the code.</strong></p>
+              <p>Too much of it. Too weird.</p>
+            </div>
+            <div class="panel panel-red">
+              <p class="stat-number">2</p>
+              <p class="text-lg" style="margin-top: 8px;"><strong>You stop trusting the tests.</strong></p>
+              <p>The agent wrote those too.</p>
+            </div>
+            <div class="panel panel-dark">
+              <p class="stat-number" style="color: #FAF7F2;">3</p>
+              <p class="text-lg" style="margin-top: 8px;"><strong>You manually click the app.</strong></p>
+              <p>Like it&rsquo;s 1998. Forever.</p>
+            </div>
+          </div>
+          <blockquote style="margin-top: 26px;">
+            You realize you can no longer trust the codebase&hellip; Congrats, you fucked yourself.
+            <cite>&mdash; Mario Zechner (paraphrased for the family-friendly crowd)</cite>
+          </blockquote>
+        </div>
+      </section>
+
+      <section id="part-3" class="section-divider" data-state="is-section-divider">
+        <span class="part-tag">Part 3 of 4</span>
+        <h1>Are you<br>the slop factory?</h1>
+        <p>A short diagnostic. Score yourself honestly. Or don&rsquo;t.</p>
+      </section>
+
+      <section id="symptoms">
+        <span class="big-label">The diagnostic</span>
+        <h2>Tick the box if it stings.</h2>
+        <div class="content">
+          <ul class="checklist">
+            <li>You merged a PR you didn&rsquo;t fully read because the tests passed.</li>
+            <li>Your design doc was written by the same model that wrote the code.</li>
+            <li>You added a queue / cache / vector DB <em>before</em> measuring anything.</li>
+            <li>Nobody on the team can explain what the new service actually does.</li>
+            <li>The acceptance criteria is &ldquo;the demo worked.&rdquo;</li>
+            <li>You ship faster than you can review. So you stopped reviewing.</li>
+          </ul>
+          <p class="text-xl text-center" style="margin-top: 18px;"><span class="hl">3+ ticks?</span> You&rsquo;re not building software. You&rsquo;re a slop factory with a Jira board.</p>
+        </div>
+      </section>
+
+      <section id="premature-stack">
+        <span class="big-label">Anti-pattern of the year</span>
+        <h2>Premature stack optimization.</h2>
+        <div class="content">
+          <p class="text-xl">You picked the architecture first. Now the problem has to fit. The agent is delighted to help.</p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 18px;">
+            <div class="panel panel-red">
+              <p><strong>The problem:</strong></p>
+              <p class="text-lg">&ldquo;Users want to download a CSV.&rdquo;</p>
+            </div>
+            <div class="panel panel-dark">
+              <p><strong>The solution:</strong></p>
+              <p class="text-lg">Event-driven pipeline. Kafka. S3. Lambda. A new microservice. <em>Observability,</em> obviously.</p>
+            </div>
+          </div>
+          <p class="text-xl text-center" style="margin-top: 22px;">The correct answer was a <span class="hl">SELECT statement</span>.<br>You know this. The agent doesn&rsquo;t care.</p>
+        </div>
+      </section>
+
+      <section id="technically-possible">
+        <span class="big-label">The trap that eats roadmaps</span>
+        <h2>&ldquo;We <em>can</em> technically do this.&rdquo;</h2>
+        <div class="content">
+          <p class="text-xl">Three words that have shipped more useless software than any framework in history.</p>
+          <div class="comparison" style="margin-top: 18px;">
+            <div class="cell before">
+              <h3>What you said</h3>
+              <p class="text-xl">&ldquo;We can technically integrate this with the LLM agent orchestrator&rdquo;</p>
+            </div>
+            <div class="cell after">
+              <h3>What the customer asked for</h3>
+              <p class="text-xl">&ldquo;Please make the export button faster.&rdquo;</p>
+              <p class="text-muted">(They&rsquo;ve been asking for 14 months.)</p>
+            </div>
+          </div>
+          <p class="text-xl text-center" style="margin-top: 22px;"><i class="fa-solid fa-circle-exclamation text-red"></i> &nbsp;<strong>Capability is not a requirement.</strong> Ticking the &ldquo;technically feasible&rdquo; box is not product work.</p>
+        </div>
+      </section>
+
+      <section id="plausibility-trap">
+        <span class="big-label">The hardest one to spot</span>
+        <h2>The <span class="hl">plausibility</span> trap.</h2>
+        <div class="content">
+          <p class="text-xl">LLMs are trained to be <strong>convincing</strong>, not <strong>correct</strong>. Code is the most plausible-looking thing on earth.</p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 18px;">
+            <div class="panel panel-teal">
+              <p><strong>Old slop</strong></p>
+              <p>Obviously broken. You see it. You fix it. Or you delete it.</p>
+            </div>
+            <div class="panel panel-red">
+              <p><strong>New slop</strong></p>
+              <p>Beautifully formatted. Confidently named. Subtly wrong. Reviewed by another LLM. Shipped on Friday.</p>
+            </div>
+          </div>
+          <p class="text-xl text-center" style="margin-top: 22px;">It looks like code. It quacks like code. It compiles like code.<br>It is <strong class="text-red">vibes in a trench coat</strong>.</p>
+        </div>
+      </section>
+
+      <section id="part-4" class="section-divider" data-state="is-section-divider">
+        <span class="part-tag">Part 4 of 4</span>
+        <h1>Slow the<br>f*** down.</h1>
+        <p>(The good news: it&rsquo;s a discipline, not a sacrifice.)</p>
+      </section>
+
+      <section id="agents-good-for">
+        <span class="big-label">When to deploy the army</span>
+        <h2>What agents are <span class="text-teal">actually</span> good at.</h2>
+        <div class="content">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 8px;">
+            <div class="panel panel-teal">
+              <p><i class="fa-solid fa-check text-teal"></i> &nbsp;<strong>Scoped work</strong></p>
+              <p>That doesn&rsquo;t require understanding the whole system.</p>
+            </div>
+            <div class="panel panel-teal">
+              <p><i class="fa-solid fa-check text-teal"></i> &nbsp;<strong>Clear eval functions</strong></p>
+              <p>The grader is a unit test, a benchmark, or a regex &mdash; not your taste.</p>
+            </div>
+            <div class="panel panel-teal">
+              <p><i class="fa-solid fa-check text-teal"></i> &nbsp;<strong>Throwaway tools</strong></p>
+              <p>Internal scripts, ad-hoc analyses, things nobody has to maintain in 6 months.</p>
+            </div>
+            <div class="panel panel-teal">
+              <p><i class="fa-solid fa-check text-teal"></i> &nbsp;<strong>Rubber-ducking</strong></p>
+              <p>Bouncing ideas off the median of the internet. Sometimes that&rsquo;s exactly what you need.</p>
+            </div>
+          </div>
+          <p class="text-xl text-center" style="margin-top: 18px;">Notice what&rsquo;s missing: <strong class="text-red">&ldquo;the architecture of your business&rsquo; core product.&rdquo;</strong></p>
+        </div>
+      </section>
+
+      <section id="humans-must-do">
+        <span class="big-label">Non-negotiables</span>
+        <h2>What humans <span class="text-red">must</span> still do.</h2>
+        <div class="content">
+          <ul class="text-lg" style="margin-top: 8px;">
+            <li><strong>Write the architecture and the APIs by hand.</strong> Or at least with your eyes open and your hand on the wheel.</li>
+            <li><strong>Decide what NOT to build.</strong> Saying no is a senior skill. Agents don&rsquo;t have it.</li>
+            <li><strong>Be the final quality gate.</strong> If you can&rsquo;t explain it, you can&rsquo;t merge it.</li>
+            <li><strong>Understand the codebase well enough to fix it.</strong> If you don&rsquo;t, you don&rsquo;t own it &mdash; <em>it owns you</em>.</li>
+            <li><strong>Talk to the customer.</strong> The agent has never met them.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="code-budget">
+        <span class="big-label">A practical rule, with teeth</span>
+        <h2>Set a daily <span class="hl">review budget</span>.</h2>
+        <div class="content">
+          <p class="text-xl">Limit code generated per day to what you can <strong>actually read, understand, and accept responsibility for</strong>.</p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; margin-top: 20px;">
+            <div class="panel text-center">
+              <p class="stat-number" style="color: var(--accent-color);">300</p>
+              <p class="stat-label">lines/day you can review carefully</p>
+            </div>
+            <div class="panel panel-gold text-center">
+              <p class="stat-number" style="color: var(--secondary-color);">3,000</p>
+              <p class="stat-label">lines/day your agent will happily produce</p>
+            </div>
+            <div class="panel panel-red text-center">
+              <p class="stat-number">2,700</p>
+              <p class="stat-label">lines/day of code that owns you, not the other way around</p>
+            </div>
+          </div>
+          <p class="text-xl text-center" style="margin-top: 22px;">If the agent is the bottleneck, you&rsquo;re doing it right.<br>If <em>you</em> are the bottleneck&hellip; you&rsquo;re also doing it right.</p>
+        </div>
+      </section>
+
+      <section id="manifesto" class="text-center">
+        <span class="big-label" style="margin: 0 auto;">The manifesto</span>
+        <h2 style="text-align: center;">Aim for systems that<br><span class="text-teal">spark joy</span>, not <span class="text-red">slop</span>.</h2>
+        <div class="content" style="align-items: center;">
+          <blockquote style="margin-top: 16px; max-width: 900px; text-align: left;">
+            Slowing the fuck down and suffering some friction is what allows you to learn and grow.
+            <cite>&mdash; Mario Zechner</cite>
+          </blockquote>
+          <p class="text-xl" style="margin-top: 28px; max-width: 900px;">Fewer features, built on purpose, by people who understand them, beats infinite features generated by something that doesn&rsquo;t.</p>
+        </div>
+      </section>
+
+      <section id="closing-punch" class="text-center" data-background-color="#1A1A1A">
+        <div class="content" style="align-items: center; justify-content: center; color: #FAF7F2;">
+          <p class="subtitle" style="color: #FFB627; margin-bottom: 20px;">Take this home</p>
+          <h2 style="color: #FAF7F2; font-size: 64pt; text-align: center; line-height: 1.05;">
+            The question is not<br>&ldquo;<span style="color: #E33737;">can</span> the AI build it?&rdquo;
+          </h2>
+          <h2 style="color: #FAF7F2; font-size: 64pt; text-align: center; line-height: 1.05; margin-top: 28px;">
+            It&rsquo;s &ldquo;<span style="color: #FFB627;">should</span> we &mdash;<br>and who pays the bill?&rdquo;
+          </h2>
+        </div>
+      </section>
+
+      <section id="sources">
+        <span class="big-label">Required reading</span>
+        <h2>Go read the originals.</h2>
+        <div class="content">
+          <p class="text-xl text-muted">This deck is a remix. The originals are sharper, longer, and worth your time.</p>
+          <div style="display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 20px;">
+            <div class="panel">
+              <p class="text-xl"><strong>James Shore</strong> &mdash; <em>You need AI that reduces your maintenance costs</em></p>
+              <p class="font-mono text-lg text-teal">jamesshore.com/v2/blog/2026/you-need-ai-that-reduces-your-maintenance-costs</p>
+            </div>
+            <div class="panel">
+              <p class="text-xl"><strong>Mario Zechner</strong> &mdash; <em>Thoughts on slowing the fuck down</em></p>
+              <p class="font-mono text-lg text-teal">mariozechner.at/posts/2026-03-25-thoughts-on-slowing-the-fuck-down</p>
+            </div>
+          </div>
+          <p class="text-lg text-center text-muted" style="margin-top: 28px;">Remix and presentation made by a human who used an AI assistant carefully, on purpose, and with the brakes on.</p>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js-plugins@latest/chart/plugin.js"></script>
+  <script>
+    Reveal.initialize({
+      width: 1280,
+      height: 720,
+      margin: 0,
+      controls: true,
+      progress: true,
+      slideNumber: false,
+      hash: true,
+      transition: 'slide',
+      center: false,
+      plugins: [ RevealChart ],
+      chart: {
+        defaults: Object.assign({
+          color: 'rgba(0, 0, 0, 0.8)',
+          borderColor: 'rgba(0, 0, 0, 0.8)',
+          devicePixelRatio: 2
+        }, window.location.search.includes('export') ? { animation: false } : {})
+      }
+    });
+  </script>
+</body>
+</html>

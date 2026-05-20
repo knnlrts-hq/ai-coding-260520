@@ -1,0 +1,7 @@
+node_modules/
+*.log
+.DS_Store
+
+# Decktape / puppeteer output
+docs/screenshots/
+docs/out.pdf
