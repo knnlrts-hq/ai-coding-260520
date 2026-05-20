@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quis Custodiet? — A Field Guide to Surviving Your Own AI</title>
+
+  <!-- Reveal.js core -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Chart.js for data visualization -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <section id="title" class="section-divider title-slide" data-state="is-section-divider">
+        <p class="eyebrow">A field guide</p>
+        <h1>Quis<br><span class="text-rust">Custodiet?</span></h1>
+        <p class="latin">&ldquo;Who watches the watchmen?&rdquo;<br>&mdash; or, surviving your own AI.</p>
+        <p class="credit">A remix of three essays you should have already read<br>James Shore &nbsp;&middot;&nbsp; Mario Zechner &nbsp;&middot;&nbsp; Koen Naulaerts</p>
+      </section>
+
+      <section id="cold-open">
+        <p class="eyebrow">Cold open</p>
+        <div class="content" style="justify-content: center;">
+          <blockquote style="font-size: 56pt; line-height: 1.05; border-left-width: 6px; padding-left: 32px;">
+            &ldquo;I ship the code.<br>I don&rsquo;t read it.&rdquo;
+            <cite>&mdash; Peter Steinberger, creator of OpenClaw, 2026</cite>
+          </blockquote>
+          <p class="text-xl text-muted" style="margin-top: 32px; max-width: 900px;">A line said out loud, by an adult, on the internet, that everyone clapped for.</p>
+        </div>
+        <p class="footnote">via knnlrts &middot; &ldquo;Who Watches the AI That Writes Your Code?&rdquo;</p>
+      </section>
+
+      <section id="the-pitch">
+        <p class="eyebrow">The pitch</p>
+        <h2>Your AI is writing checks<br>your codebase <span class="text-rust">can&rsquo;t cash</span>.</h2>
+        <div class="content">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 8px;">
+            <div class="panel">
+              <p class="mono small" style="margin: 0 0 8px; color: var(--rust);">THIS WEEK</p>
+              <p class="text-2xl" style="margin: 0; line-height: 1.15;">+8,000 lines.<br>Three new services.<br>A vector database (<em>just in case</em>).<br>And a Kafka topic nobody subscribed to.</p>
+            </div>
+            <div class="panel panel-ink">
+              <p class="mono small" style="margin: 0 0 8px;">SIX MONTHS FROM NOW</p>
+              <p class="text-2xl" style="margin: 0; line-height: 1.15;">Nobody remembers what it does.<br>Tests are vibes.<br>You&rsquo;re the only one who can ship&hellip;<br>and you&rsquo;re scared to.</p>
+            </div>
+          </div>
+          <p class="text-xl text-center" style="margin-top: 26px;">Three essays. One uncomfortable verdict.</p>
+        </div>
+      </section>
+
+      <section id="the-wrong-question">
+        <p class="eyebrow">The original sin</p>
+        <h2>You&rsquo;re asking the <span class="text-rust">wrong question</span>.</h2>
+        <div class="content">
+          <div class="versus" style="margin-top: 14px;">
+            <div class="col col-wrong">
+              <h3>What you ask</h3>
+              <p class="text-2xl italic" style="margin: 0; line-height: 1.2;">&ldquo;What can we<br>build with this stack?&rdquo;</p>
+              <p class="text-muted" style="margin-top: 16px;">(Then you reach for Kafka, a vector DB, and a 7&#8209;agent swarm.)</p>
+            </div>
+            <div class="vs-mark">vs.</div>
+            <div class="col col-right">
+              <h3>What you should ask</h3>
+              <p class="text-2xl italic" style="margin: 0; line-height: 1.2;">&ldquo;Which tool<br>fits this problem?&rdquo;</p>
+              <p class="text-muted" style="margin-top: 16px;">(Then you reach for a Postgres table and one cron job.)</p>
+            </div>
+          </div>
+          <p class="text-xl text-center" style="margin-top: 26px;">An LLM will happily help you do <strong class="text-rust">either</strong>.<br>That is the <span class="hl">entire problem</span>.</p>
+        </div>
+      </section>
+
+      <section id="three-witnesses">
+        <p class="eyebrow">Exhibit A &middot; B &middot; C</p>
+        <h2>Three witnesses for the prosecution.</h2>
+        <div class="content">
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 10px;">
+            <div class="witness">
+              <p class="name" style="margin: 0;">James Shore</p>
+              <p class="charge" style="margin: 6px 0 10px;">THE ACCOUNTANT</p>
+              <p class="quote" style="margin: 0;">&ldquo;You&rsquo;re trading a temporary speed boost for permanent indenture.&rdquo;</p>
+            </div>
+            <div class="witness">
+              <p class="name" style="margin: 0;">Mario Zechner</p>
+              <p class="charge" style="margin: 6px 0 10px;">THE ENGINEER</p>
+              <p class="quote" style="margin: 0;">&ldquo;You have removed yourself from the loop, so you don&rsquo;t even know. You only feel the pain when it&rsquo;s too late.&rdquo;</p>
+            </div>
+            <div class="witness">
+              <p class="name" style="margin: 0;">Koen Naulaerts</p>
+              <p class="charge" style="margin: 6px 0 10px;">THE PHILOSOPHER</p>
+              <p class="quote" style="margin: 0;">&ldquo;The absence of disaster was mistaken for the presence of safety.&rdquo;</p>
+            </div>
+          </div>
+          <p class="text-lg text-center text-muted" style="margin-top: 26px;">Three angles on the same machine. Same verdict.</p>
+        </div>
+        <p class="footnote">jamesshore.com &middot; mariozechner.at &middot; knnlrts-hq.github.io/musings-blog</p>
+      </section>
+
+      <section id="part-1" class="section-divider" data-state="is-section-divider">
+        <p class="part-tag">Part 1 of 3 &mdash; The Accountant</p>
+        <h1>The math<br>doesn&rsquo;t <span class="text-rust">vibe</span>.</h1>
+        <p>James Shore did the spreadsheet so you don&rsquo;t have to.<br>You will not enjoy it.</p>
+      </section>
+
+      <section id="every-line-is-a-pet">
+        <p class="eyebrow">Setup</p>
+        <h2>Every line of code is a <span class="text-rust">pet</span>.</h2>
+        <div class="content">
+          <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px;">
+            <div>
+              <p class="text-xl">Code isn&rsquo;t an asset that sits on a shelf appreciating in value.</p>
+              <p class="text-xl">It&rsquo;s a small living thing that you adopted.</p>
+              <ul style="margin-top: 8px;">
+                <li>It needs feeding (dependency upgrades)</li>
+                <li>It poops (bugs, regressions)</li>
+                <li>It dies (rewrites, migrations)</li>
+                <li>It expects you to remember its name</li>
+                <li>When you go on holiday it howls at the neighbours (3am page)</li>
+              </ul>
+            </div>
+            <div class="panel panel-cream">
+              <p class="mono small" style="margin: 0 0 6px; color: var(--rust-deep);">SHORE&rsquo;S BALLPARK, PER MONTH OF DEV</p>
+              <p class="stat" style="margin-top: 8px;">~10d</p>
+              <p class="stat-label">of maintenance in year 1</p>
+              <p class="stat" style="margin-top: 18px;">~5d/yr</p>
+              <p class="stat-label">forever after that</p>
+              <p class="small" style="margin-top: 18px; color: var(--ink-soft);">Every. Month. Of. Code.</p>
+            </div>
+          </div>
+        </div>
+        <p class="footnote">jamesshore.com &middot; &ldquo;You need AI that reduces your maintenance costs&rdquo;</p>
+      </section>
+
+      <section id="death-spiral">
+        <p class="eyebrow">The slow strangle</p>
+        <h2>How much of your team is actually <em>shipping</em>?</h2>
+        <div class="content" style="flex: 1; min-height: 0;">
+          <div style="flex: 1; position: relative; min-height: 0;">
+            <canvas data-chart="line">
+            <!--
+            {
+              "data": {
+                "labels": ["Year 0","Year 1","Year 2","Year 3","Year 4","Year 5","Year 6","Year 7","Year 8","Year 9","Year 10"],
+                "datasets": [{
+                  "label": "% time on new features (no AI)",
+                  "data": [100, 78, 62, 49, 39, 31, 25, 20, 16, 14, 12.5],
+                  "borderColor": "#D9531E",
+                  "backgroundColor": "rgba(217,83,30,0.12)",
+                  "borderWidth": 4,
+                  "tension": 0.3,
+                  "fill": true,
+                  "pointRadius": 5,
+                  "pointBackgroundColor": "#D9531E"
+                }]
+              },
+              "options": {
+                "maintainAspectRatio": false,
+                "plugins": {
+                  "legend": { "labels": { "font": { "size": 13 }, "color": "#1B1B1B" } },
+                  "tooltip": { "enabled": false }
+                },
+                "scales": {
+                  "y": { "min": 0, "max": 100, "title": { "display": true, "text": "% capacity for new work", "font": { "size": 13 }, "color": "#1B1B1B" }, "ticks": { "color": "#1B1B1B" } },
+                  "x": { "title": { "display": true, "text": "Time since project began", "font": { "size": 13 }, "color": "#1B1B1B" }, "ticks": { "color": "#1B1B1B" } }
+                }
+              }
+            }
+            -->
+            </canvas>
+          </div>
+          <p class="text-center text-muted" style="margin-top: 10px;">Without intervention, you cross 50% maintenance at ~year 2.5. A decade in, you&rsquo;re at <strong class="text-rust">12.5%</strong>.</p>
+        </div>
+        <p class="footnote">Model: Shore, with crowd-estimated maintenance load &middot; this is <em>before</em> we plug AI in</p>
+      </section>
+
+      <section id="the-multiplication">
+        <p class="eyebrow">Now plug AI in</p>
+        <h2>Two times two is&hellip; <span class="text-rust">not two</span>.</h2>
+        <div class="content">
+          <p class="text-xl">If your shiny new AI doubles your <strong>output</strong>&hellip;</p>
+          <p class="text-xl" style="margin-top: -4px;">&hellip;<em>and</em> doubles your <strong>maintenance bill per line</strong>&hellip;</p>
+          <div style="display: flex; justify-content: center; align-items: baseline; gap: 18px; margin: 28px 0 18px; font-family: var(--mono-font);">
+            <span class="text-3xl text-rust">2&times;</span>
+            <span class="text-xl text-muted">output</span>
+            <span class="text-3xl text-muted">&times;</span>
+            <span class="text-3xl text-rust">2&times;</span>
+            <span class="text-xl text-muted">maintenance</span>
+            <span class="text-3xl text-muted">=</span>
+            <span class="big-num" style="font-size: 88pt;">4&times;</span>
+            <span class="text-xl text-muted">the bill</span>
+          </div>
+          <div class="panel panel-rust" style="margin-top: 8px;">
+            <p class="text-xl" style="margin: 0;"><strong>Shore&rsquo;s punchline:</strong> the productivity gains evaporate in about <span class="hl" style="color: var(--ink);">5 months</span>. After that you are <em>permanently</em> worse off than if you&rsquo;d never plugged it in.</p>
+          </div>
+        </div>
+        <div class="demo-stamp" style="position: absolute; right: 60px; bottom: 36px;">but the demo worked.</div>
+      </section>
+
+      <section id="hotel-california">
+        <p class="eyebrow">Plot twist</p>
+        <h2>Cancelling the subscription <span class="strike">fixes</span> doesn&rsquo;t fix it.</h2>
+        <div class="content">
+          <div class="timeline" style="margin-top: 14px;">
+            <div class="step">
+              <p class="when">MONTH 1</p>
+              <p class="what">&ldquo;Wow, look at all this velocity. We&rsquo;re shipping like a Series&nbsp;C.&rdquo;</p>
+            </div>
+            <div class="step">
+              <p class="when">MONTH 6</p>
+              <p class="what">&ldquo;Why is everything suddenly so slow? Add another senior engineer.&rdquo;</p>
+            </div>
+            <div class="step">
+              <p class="when">MONTH 12</p>
+              <p class="what">&ldquo;Let&rsquo;s turn off Copilot for a month and just&hellip; <em>think</em>.&rdquo;</p>
+            </div>
+            <div class="step alarm">
+              <p class="when">MONTH 13</p>
+              <p class="what">&ldquo;Why is everything <em>still</em> so slow??&rdquo;</p>
+            </div>
+          </div>
+          <p class="text-xl text-center" style="margin-top: 28px;">The slop you generated last year doesn&rsquo;t care that you cancelled.<br>It&rsquo;s in production. It&rsquo;s yours. <strong class="text-rust">Forever.</strong></p>
+          <p class="text-lg text-center text-muted italic" style="margin-top: 8px;">You can check out any time you like &hellip;</p>
+        </div>
+      </section>
+
+      <section id="real-productivity">
+        <p class="eyebrow">The reframe</p>
+        <h2>Real AI productivity isn&rsquo;t<br><span class="text-muted strike">more code</span>.</h2>
+        <div class="content">
+          <p class="text-2xl" style="margin-top: 4px;">It&rsquo;s code that costs <span class="hl">half as much to maintain</span>&hellip;<br>while doing the same job.</p>
+          <blockquote style="margin-top: 22px;">
+            If you double your output <em>and</em> double your cost of maintaining that output, two&nbsp;times&nbsp;two means you have <strong>quadrupled</strong> your maintenance costs.
+            <cite>&mdash; James Shore</cite>
+          </blockquote>
+          <div class="panel" style="margin-top: 18px; border-left: 4px solid var(--ink-blue);">
+            <p class="text-lg" style="margin: 0;"><i class="fa-solid fa-circle-question" style="color: var(--ink-blue);"></i> &nbsp;Ask your AI vendor what their <strong>maintenance multiplier</strong> is. Watch them blink.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="lock-in">
+        <p class="eyebrow">The lock-in</p>
+        <h2>You can&rsquo;t outrun the slop you already shipped.</h2>
+        <div class="content">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 28px;">
+            <div class="panel panel-ink">
+              <p class="mono small" style="margin: 0 0 10px;">WITHOUT AI</p>
+              <p class="text-xl" style="margin: 0;">Slow output. Slow maintenance.<br>Bad, but <em>survivable</em>.</p>
+            </div>
+            <div class="panel panel-rust">
+              <p class="mono small" style="margin: 0 0 10px;">WITH AI, FIVE YEARS LATER</p>
+              <p class="text-xl" style="margin: 0;">Mountain of code nobody understands.<br>And you <em>can&rsquo;t stop using it</em> &mdash; that&rsquo;s the only thing fast enough to keep up with the mountain it created.</p>
+            </div>
+          </div>
+          <p class="text-2xl text-center italic" style="margin-top: 30px; font-family: var(--heading-font);">&ldquo;Check out any time you like&hellip; but you can <span class="text-rust">never</span> leave.&rdquo;</p>
+          <p class="text-center text-muted" style="margin-top: 4px;">&mdash; The Eagles, accidentally describing your codebase</p>
+        </div>
+      </section>
+
+      <section id="part-2" class="section-divider" data-state="is-section-divider">
+        <p class="part-tag">Part 2 of 3 &mdash; The Engineer</p>
+        <h1>Beautiful<br><span class="text-rust">shit flowers</span>.</h1>
+        <p>Mario Zechner on what happens when you remove the only safety mechanism your codebase ever had: you.</p>
+      </section>
+
+      <section id="bottleneck-is-a-feature">
+        <p class="eyebrow">Reframe #2</p>
+        <h2>Humans are the bottleneck.<br>That is a <span class="hl">feature</span>.</h2>
+        <div class="content">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
+            <div>
+              <p class="text-xl">When you type code, you feel things:</p>
+              <ul>
+                <li>Confusion (the code is wrong)</li>
+                <li>Embarrassment (the code is ugly)</li>
+                <li>Boredom (the code is the same as last week&rsquo;s code &mdash; <em>why?</em>)</li>
+                <li>Dread (your name is on this in git&nbsp;blame)</li>
+              </ul>
+              <p class="text-lg text-muted" style="margin-top: 14px;">These feelings are the immune system of your codebase.</p>
+            </div>
+            <div class="panel panel-ink">
+              <p class="text-2xl italic" style="margin: 0; font-family: var(--heading-font); line-height: 1.2;">&ldquo;You have removed yourself from the loop, so you don&rsquo;t even know. You only feel the pain when it&rsquo;s too late.&rdquo;</p>
+              <p class="mono small text-paper" style="margin-top: 16px; opacity: 0.7;">&mdash; Mario Zechner</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="compound-errors">
+        <p class="eyebrow">The compounding</p>
+        <h2>Small mistakes, ever so quietly.</h2>
+        <div class="content" style="flex: 1; min-height: 0;">
+          <div style="flex: 1; position: relative; min-height: 0;">
+            <canvas data-chart="line">
+            <!--
+            {
+              "data": {
+                "labels": ["Day 1","Day 7","Day 14","Day 21","Day 30","Day 45","Day 60","Day 75","Day 90"],
+                "datasets": [
+                  {
+                    "label": "Human-only team (booboos accrue slowly)",
+                    "data": [1, 1.4, 1.8, 2.2, 2.8, 3.5, 4.3, 5.2, 6.2],
+                    "borderColor": "#1A4E66",
+                    "backgroundColor": "rgba(26,78,102,0.10)",
+                    "borderWidth": 3,
+                    "tension": 0.3,
+                    "fill": false,
+                    "pointRadius": 4
+                  },
+                  {
+                    "label": "Agent-driven team (booboos compound)",
+                    "data": [1, 2.1, 4.5, 9.6, 20, 42, 88, 184, 384],
+                    "borderColor": "#D9531E",
+                    "backgroundColor": "rgba(217,83,30,0.18)",
+                    "borderWidth": 4,
+                    "tension": 0.3,
+                    "fill": true,
+                    "pointRadius": 5,
+                    "pointBackgroundColor": "#D9531E"
+                  }
+                ]
+              },
+              "options": {
+                "maintainAspectRatio": false,
+                "plugins": {
+                  "legend": { "labels": { "font": { "size": 12 }, "color": "#1B1B1B" } },
+                  "tooltip": { "enabled": false }
+                },
+                "scales": {
+                  "y": { "type": "logarithmic", "title": { "display": true, "text": "Accumulated mistakes (log scale)", "font": { "size": 12 }, "color": "#1B1B1B" }, "ticks": { "color": "#1B1B1B" } },
+                  "x": { "title": { "display": true, "text": "Days since project start", "font": { "size": 12 }, "color": "#1B1B1B" }, "ticks": { "color": "#1B1B1B" } }
+                }
+              }
+            }
+            -->
+            </canvas>
+          </div>
+          <p class="text-center text-muted" style="margin-top: 8px;">Humans drift linearly. Agents compound. By the time you look up, the architecture has eaten itself.</p>
+        </div>
+        <p class="footnote">Illustrative shape, after Zechner &middot; &ldquo;The booboos will compound at a very slow rate&rdquo; (for humans)</p>
+      </section>
+
+      <section id="receipts">
+        <p class="eyebrow">Receipts</p>
+        <h2>It already happened. To <span class="text-rust">grown-ups</span>.</h2>
+        <div class="content">
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 8px;">
+            <div class="panel">
+              <p class="mono small" style="margin: 0 0 8px; color: var(--rust);">AWS</p>
+              <p class="text-xl" style="margin: 0; line-height: 1.2;"><strong>Multi-region outage attributed to AI changes.</strong></p>
+              <p class="text-muted" style="margin-top: 8px;">Internal 90-day reset on AI-authored prod commits.</p>
+            </div>
+            <div class="panel">
+              <p class="mono small" style="margin: 0 0 8px; color: var(--rust);">WINDOWS</p>
+              <p class="text-xl" style="margin: 0; line-height: 1.2;"><strong>Quality declining as AI generation scales.</strong></p>
+              <p class="text-muted" style="margin-top: 8px;">A correlation Microsoft would prefer not to discuss on stage.</p>
+            </div>
+            <div class="panel panel-rust">
+              <p class="mono small" style="margin: 0 0 8px;">EVERYBODY ELSE</p>
+              <p class="text-xl" style="margin: 0; line-height: 1.2;"><strong>&ldquo;Agentically coded into a corner.&rdquo;</strong></p>
+              <p style="margin-top: 8px;">A diagnosis. A clinical condition. A LinkedIn humble-brag waiting to happen.</p>
+            </div>
+          </div>
+          <p class="text-xl text-center" style="margin-top: 28px;">When AI causes the problem, the reflex is to <em>add more AI</em>.<br><span class="hl">This is how you accelerate the very thing you&rsquo;re trying to fix.</span></p>
+        </div>
+        <p class="footnote">mariozechner.at &middot; &ldquo;Thoughts on slowing the fuck down&rdquo;</p>
+      </section>
+
+      <section id="search-recall">
+        <p class="eyebrow">The reinvention loop</p>
+        <h2>Your agent <em>can&rsquo;t find</em> the code it just wrote.</h2>
+        <div class="content">
+          <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 30px;">
+            <div>
+              <p class="text-xl">As your codebase grows, the agent&rsquo;s search recall collapses.<br>So it does the only thing it can:</p>
+              <p class="text-2xl text-rust italic" style="margin: 10px 0 14px; font-family: var(--heading-font);">it writes it again. From scratch. In a slightly different style. Three directories over.</p>
+              <p class="text-lg text-muted">Helpers become hydras. Three implementations of <span class="mono">slugify()</span>. Four flavours of <span class="mono">retry()</span>. Each one subtly broken in its own way.</p>
+            </div>
+            <div class="panel" style="background: #0E0E0E; border-color: #0E0E0E;">
+              <p class="mono" style="color: #9DCDF7; margin: 0; font-size: 12pt; line-height: 1.6;">
+                src/utils/slug.ts<br>
+                src/lib/slug-helper.ts<br>
+                src/shared/text/to-slug.ts<br>
+                src/agents/v2/slugify-v2.ts<br>
+                src/api/utils/slugify_new.ts<br>
+                src/services/url/slug.ts<br>
+                <span style="color: #D9531E;">// all imported. all different. all called &ldquo;temporary&rdquo;.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="complexity-merchants">
+        <p class="eyebrow">Plausible &ne; correct</p>
+        <h2>The complexity merchants.</h2>
+        <div class="content">
+          <p class="text-xl">Your agent learned from a million codebases. None of them yours.<br>What it gives you back is <strong>the median of the internet</strong>: confident, generic, and slightly cargo-cult.</p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 18px;">
+            <div class="panel">
+              <p class="mono small" style="margin: 0 0 8px; color: var(--rust);">YOU ASKED FOR</p>
+              <p class="text-xl" style="margin: 0;">A CSV importer for the 6 customers who asked.</p>
+            </div>
+            <div class="panel panel-ink">
+              <p class="mono small" style="margin: 0 0 8px;">YOU RECEIVED</p>
+              <p class="text-xl" style="margin: 0;">A multi-tenant, event-sourced, pluggable ingestion pipeline with a&nbsp;DSL.<br>&ldquo;In case you ever need it.&rdquo;</p>
+            </div>
+          </div>
+          <p class="text-xl text-center" style="margin-top: 24px;">It <span class="hl">looks</span> like senior engineering. It is <strong class="text-rust">cosplay</strong>.</p>
+        </div>
+        <div class="demo-stamp" style="position: absolute; right: 60px; bottom: 36px;">but the demo worked.</div>
+      </section>
+
+      <section id="discipline-recipe">
+        <p class="eyebrow">The Zechner recipe</p>
+        <h2>Slow the f<span class="text-muted">@</span>ck down. <span class="text-muted">(on purpose.)</span></h2>
+        <div class="content">
+          <div class="rules" style="margin-top: 10px;">
+            <div class="rule">
+              <div>
+                <p class="title">Scope the agent.</p>
+                <p class="body">Refactors, research, experiments &mdash; tasks you can <em>evaluate</em>. Not &ldquo;design my system.&rdquo;</p>
+              </div>
+            </div>
+            <div class="rule">
+              <div>
+                <p class="title">Write the architecture yourself.</p>
+                <p class="body">APIs and module boundaries are your nervous system. Don&rsquo;t outsource it.</p>
+              </div>
+            </div>
+            <div class="rule">
+              <div>
+                <p class="title">Cap daily agent output to what you can review.</p>
+                <p class="body">If the PR is too big to read, the PR is too big to merge.</p>
+              </div>
+            </div>
+            <div class="rule">
+              <div>
+                <p class="title">Embrace friction.</p>
+                <p class="body">Friction is the cost of <em>understanding what you shipped</em>. Pay it.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="part-3" class="section-divider" data-state="is-section-divider">
+        <p class="part-tag">Part 3 of 3 &mdash; The Philosopher</p>
+        <h1>Welcome to<br>the <span class="text-rust">dark factory</span>.</h1>
+        <p>Nobody home. Lights off. The robots are reviewing each other&rsquo;s PRs.</p>
+      </section>
+
+      <section id="five-levels">
+        <p class="eyebrow">Climbing the ladder</p>
+        <h2>Five levels of self-driving code.</h2>
+        <div class="content">
+          <div class="ladder" style="margin-top: 8px;">
+            <div class="rung">
+              <p class="lvl">L0</p>
+              <p class="name">Caveman</p>
+              <p class="gloss">You write every character. By hand. With feeling.</p>
+            </div>
+            <div class="rung">
+              <p class="lvl">L1</p>
+              <p class="name">Spicy autocomplete</p>
+              <p class="gloss">Tab. Tab. Accept. Tab.</p>
+            </div>
+            <div class="rung">
+              <p class="lvl">L2</p>
+              <p class="name">Smart, wild&nbsp;junior</p>
+              <p class="gloss">Most of us, today. AI suggests, you drive.</p>
+            </div>
+            <div class="rung">
+              <p class="lvl">L3</p>
+              <p class="name">Safety driver</p>
+              <p class="gloss">AI writes the code. You review the diff. Mostly.</p>
+            </div>
+            <div class="rung">
+              <p class="lvl">L4</p>
+              <p class="name">Spec &amp; pray</p>
+              <p class="gloss">You feed specs to a swarm. Check in every few hours.</p>
+            </div>
+            <div class="rung dark">
+              <p class="lvl">L5</p>
+              <p class="name">Dark factory</p>
+              <p class="gloss">No humans on the floor. AI watches AI. The lights are off and someone is shipping.</p>
+            </div>
+          </div>
+          <p class="text-xl text-center" style="margin-top: 22px;">Notice what <span class="text-rust">vanishes</span> as you climb: <strong>human eyes on the code</strong>.</p>
+        </div>
+        <p class="footnote">After Dan Shapiro &middot; via knnlrts &middot; &ldquo;Who Watches the AI That Writes Your Code?&rdquo;</p>
+      </section>
+
+      <section id="quis-custodiet">
+        <p class="eyebrow">An ancient question, freshly relevant</p>
+        <h2 style="font-family: var(--heading-font); font-style: italic;">Quis custodiet ipsos custodes?</h2>
+        <div class="content">
+          <p class="text-2xl" style="margin-top: 0;">Who reviews the AI&rsquo;s code?</p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; margin-top: 18px;">
+            <div class="panel">
+              <p class="text-xl" style="margin: 0;"><strong>The AI?</strong></p>
+              <p class="text-lg text-muted" style="margin-top: 6px;">It wrote it. It loves its work. <em>All</em> its work.</p>
+            </div>
+            <div class="panel">
+              <p class="text-xl" style="margin: 0;"><strong>Another AI?</strong></p>
+              <p class="text-lg text-muted" style="margin-top: 6px;">Now you have two problems, and one extra invoice.</p>
+            </div>
+            <div class="panel panel-rust">
+              <p class="text-xl" style="margin: 0;"><strong>You?</strong></p>
+              <p class="text-lg" style="margin-top: 6px;">When? You haven&rsquo;t read your own code in six weeks.</p>
+            </div>
+          </div>
+          <p class="text-xl text-center" style="margin-top: 26px;">Judge, jury, and executioner.<br>And then the executioner writes the post-mortem.</p>
+        </div>
+      </section>
+
+      <section id="normalization-of-deviance">
+        <p class="eyebrow">Normalization of deviance</p>
+        <h2>The O&#8209;ring story.<br><span class="text-muted text-lg" style="font-weight: 400;">Now starring your AI.</span></h2>
+        <div class="content">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+            <div>
+              <p class="text-lg">NASA had seen O&#8209;ring problems before.<br>The shuttles didn&rsquo;t explode last time.<br>So the warnings got rationalised away.</p>
+              <p class="text-lg" style="margin-top: 10px;">Until <strong class="text-rust">January 28, 1986.</strong></p>
+              <blockquote style="font-size: 20pt; margin-top: 14px;">The absence of disaster was mistaken for the presence of safety.<cite>&mdash; Diane Vaughan</cite></blockquote>
+            </div>
+            <div class="panel panel-ink">
+              <p class="mono small" style="margin: 0 0 10px;">YOUR PR PIPELINE, EVERY DAY</p>
+              <p class="text-lg" style="margin: 0; line-height: 1.4;">Quirky workaround. Tests green. Ship.<br>Silent shortcut. Tests green. Ship.<br>Whole feature, never read. Tests green. Ship.<br>Each pass <em>lowers the bar</em> for the next one.</p>
+              <p class="text-lg text-rust italic" style="margin-top: 12px;">Nobody decides to ignore quality.<br>Everybody just does.</p>
+            </div>
+          </div>
+        </div>
+        <div class="demo-stamp" style="position: absolute; right: 60px; bottom: 36px;">but the demo worked.</div>
+      </section>
+
+      <section id="tests-are-not-safety">
+        <p class="eyebrow">A small theorem</p>
+        <h2>Tests prove the <span class="text-rust">presence</span> of bugs.<br>Never their <span class="hl">absence</span>.</h2>
+        <div class="content">
+          <p class="text-xl" style="margin-top: 8px;">Your AI wrote 1,000 tests. They all pass. You feel safe.</p>
+          <p class="text-xl" style="margin-top: 4px;">Two questions, then we can talk:</p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 14px;">
+            <div class="panel">
+              <p class="text-xl" style="margin: 0;"><strong>Q1.</strong> Who wrote the tests?</p>
+              <p class="text-lg text-muted" style="margin-top: 6px;">The same thing that wrote the code &mdash; with the same blind spots, picking the same scenarios.</p>
+            </div>
+            <div class="panel">
+              <p class="text-xl" style="margin: 0;"><strong>Q2.</strong> Were they written to be <em>safe</em>, or to be <em>green</em>?</p>
+              <p class="text-lg text-muted" style="margin-top: 6px;">Reward hacking is not a future problem. It&rsquo;s in your CI right now.</p>
+            </div>
+          </div>
+          <p class="text-2xl text-center italic" style="margin-top: 22px; font-family: var(--heading-font);">&ldquo;Works&rdquo; and &ldquo;safe&rdquo; are <span class="text-rust">different theorems</span>.</p>
+        </div>
+      </section>
+
+      <section id="infinite-regress">
+        <p class="eyebrow">The infinite regress</p>
+        <h2>Who watches the watcher of the&nbsp;watcher?</h2>
+        <div class="content">
+          <div style="display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 20px; flex-wrap: wrap;">
+            <div class="panel panel-cream" style="text-align: center; min-width: 160px;">
+              <p class="mono small" style="margin: 0; color: var(--rust-deep);">YOUR CODE</p>
+              <p class="text-xl" style="margin: 4px 0 0;">written by AI</p>
+            </div>
+            <p class="text-3xl text-rust" style="margin: 0;">&rarr;</p>
+            <div class="panel" style="text-align: center; min-width: 160px;">
+              <p class="mono small" style="margin: 0; color: var(--rust);">REVIEWER</p>
+              <p class="text-xl" style="margin: 4px 0 0;">also an AI</p>
+            </div>
+            <p class="text-3xl text-rust" style="margin: 0;">&rarr;</p>
+            <div class="panel" style="text-align: center; min-width: 160px;">
+              <p class="mono small" style="margin: 0; color: var(--rust);">META-REVIEWER</p>
+              <p class="text-xl" style="margin: 4px 0 0;">probably an AI</p>
+            </div>
+            <p class="text-3xl text-rust" style="margin: 0;">&rarr;</p>
+            <div class="panel panel-ink" style="text-align: center; min-width: 160px;">
+              <p class="mono small" style="margin: 0;">META-META-REVIEWER</p>
+              <p class="text-xl" style="margin: 4px 0 0;">it&rsquo;s AIs all the way down</p>
+            </div>
+          </div>
+          <p class="text-2xl text-center italic" style="margin-top: 36px; font-family: var(--heading-font);">A system too tangled in oversight<br>defeats the automation it watches.</p>
+          <p class="text-center text-muted" style="margin-top: 6px;">&mdash; Alan Watts, paraphrased aggressively</p>
+        </div>
+      </section>
+
+      <section id="ibm-1979">
+        <p class="eyebrow">A 47-year-old training slide</p>
+        <h2>IBM, 1979. <span class="text-muted">Still undefeated.</span></h2>
+        <div class="content">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 8px; align-items: center;">
+            <div class="panel panel-ink" style="text-align: center; padding: 40px 28px;">
+              <p class="mono small" style="margin: 0 0 16px;">INTERNAL IBM TRAINING, 1979</p>
+              <p class="text-3xl" style="margin: 0; line-height: 1.15; font-family: var(--heading-font); font-weight: 700;">&ldquo;A computer can never be held accountable.<br>Therefore a computer must never make a management decision.&rdquo;</p>
+            </div>
+            <div>
+              <p class="text-xl">Forty-seven years later, this is the sharpest thing anyone has said about AI agents.</p>
+              <p class="text-xl" style="margin-top: 14px;">When the deploy fries production, the AI does not write the apology email.<br><strong class="text-rust">You do.</strong></p>
+              <p class="text-lg text-muted" style="margin-top: 16px;">When the auditor asks why the schema dropped a column, the AI does not file the affidavit.<br>You do.</p>
+            </div>
+          </div>
+          <p class="text-xl text-center" style="margin-top: 14px;">Accountability stays with the human. That&rsquo;s the <span class="hl">only contract</span> there is.</p>
+        </div>
+      </section>
+
+      <section id="three-lies">
+        <p class="eyebrow">The verdict</p>
+        <h2>Three lies that vibe-coding tells you.</h2>
+        <div class="content">
+          <div class="lie-row">
+            <p class="num">01</p>
+            <div>
+              <p class="lie" style="margin: 0;">&ldquo;We&rsquo;re shipping faster than ever.&rdquo;</p>
+            </div>
+            <p class="truth">You&rsquo;re shipping <em>output</em>. The maintenance bill is in the post.<br><span class="small">&mdash; Shore</span></p>
+          </div>
+          <div class="lie-row">
+            <p class="num">02</p>
+            <div>
+              <p class="lie" style="margin: 0;">&ldquo;The agent has it under control.&rdquo;</p>
+            </div>
+            <p class="truth">You took yourself out of the loop. You won&rsquo;t even know there&rsquo;s a problem.<br><span class="small">&mdash; Zechner</span></p>
+          </div>
+          <div class="lie-row">
+            <p class="num">03</p>
+            <div>
+              <p class="lie" style="margin: 0;">&ldquo;The tests are green, so we&rsquo;re safe.&rdquo;</p>
+            </div>
+            <p class="truth">Green &ne; safe. And the same thing that built the bomb wrote the bomb-sniffing dog.<br><span class="small">&mdash; Naulaerts</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="right-question">
+        <p class="eyebrow">Callback</p>
+        <h2>So. <span class="text-rust">The right question.</span></h2>
+        <div class="content">
+          <div class="versus" style="margin-top: 20px;">
+            <div class="col col-wrong">
+              <h3>Still wrong</h3>
+              <p class="text-2xl italic" style="margin: 0; line-height: 1.2;">&ldquo;What can I make<br>this agent build?&rdquo;</p>
+            </div>
+            <div class="vs-mark">&rarr;</div>
+            <div class="col col-right">
+              <h3>Try this</h3>
+              <p class="text-2xl italic" style="margin: 0; line-height: 1.2;">&ldquo;What is the simplest tool<br>that solves this problem<br>and that I can still maintain in two years?&rdquo;</p>
+            </div>
+          </div>
+          <p class="text-xl text-center" style="margin-top: 24px;">Fit <strong class="text-rust">tool</strong> to <strong>problem</strong>.<br>Not problem to tool. Not problem to <em>stack</em>. Not problem to <em>vibe</em>.</p>
+        </div>
+      </section>
+
+      <section id="conscious-custodian">
+        <p class="eyebrow">Your job description, restated</p>
+        <h2>You&rsquo;re not a coder.<br>You&rsquo;re a <span class="hl">conscious custodian</span>.</h2>
+        <div class="content">
+          <div style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px;">
+            <div>
+              <p class="text-xl">Curator of intent. Architect of constraint. Owner of the consequences.</p>
+              <p class="text-xl" style="margin-top: 10px;">The agents are good at producing.<br><strong class="text-rust">You</strong> are the only thing in the loop that can produce <em>meaning</em>:</p>
+              <ul style="margin-top: 8px;">
+                <li>What actually matters to a customer</li>
+                <li>What is too simple to need an agent</li>
+                <li>What is too important to leave to one</li>
+                <li>What we will still understand in 2028</li>
+              </ul>
+            </div>
+            <div class="panel" style="border-left: 6px solid var(--ink-blue);">
+              <p class="text-xl italic" style="margin: 0; font-family: var(--heading-font); line-height: 1.25;">&ldquo;The only way to make sense out of change is to plunge into it, move with it, and join the dance.&rdquo;</p>
+              <p class="mono small" style="margin-top: 10px; color: var(--ink-blue);">&mdash; Alan Watts</p>
+              <p class="text-lg" style="margin-top: 14px;">Use the agents. Don&rsquo;t worship them. Stay awake at the wheel without white-knuckling the controls.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="closer" class="closer">
+        <p class="closer-tag">STAR moment &middot; inverted</p>
+        <div class="content" style="justify-content: center;">
+          <p class="closer-quote">The demo<br>worked.</p>
+          <p class="closer-stamp">&hellip;and that was the problem.</p>
+          <p class="text-paper text-lg" style="margin-top: 40px; opacity: 0.8; max-width: 900px;">Three essays. One verdict. The cost of freedom is eternal vigilance. The cost of vibes is eternal maintenance.</p>
+          <p class="mono small text-paper" style="margin-top: 32px; opacity: 0.55;">
+            jamesshore.com &nbsp;&middot;&nbsp; mariozechner.at &nbsp;&middot;&nbsp; knnlrts-hq.github.io/musings-blog<br>
+            <span style="opacity: 0.7;">slides &middot; knnlrts-hq.github.io/ai-coding-260520</span>
+          </p>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js-plugins@latest/chart/plugin.js"></script>
+  <script>
+    Reveal.initialize({
+      width: 1280,
+      height: 720,
+      margin: 0,
+      controls: true,
+      progress: true,
+      slideNumber: false,
+      hash: true,
+      transition: 'slide',
+      center: false,
+      plugins: [ RevealChart ],
+      chart: {
+        defaults: Object.assign({
+          color: 'rgba(0, 0, 0, 0.8)',
+          borderColor: 'rgba(0, 0, 0, 0.8)',
+          devicePixelRatio: 2
+        }, window.location.search.includes('export') ? { animation: false } : {})
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,604 @@
+/* =====================================================================
+   Quis Custodiet? — A Field Guide to Surviving Your Own AI
+   Theme: Warning Paper
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+  /* Warning Paper palette */
+  --paper:       #F5EFE6;   /* warm aged paper */
+  --paper-dim:   #ECE4D7;
+  --ink:         #1B1B1B;
+  --ink-soft:    #2C2A26;
+  --rust:        #D9531E;   /* danger / accent */
+  --rust-deep:   #A93C12;
+  --ink-blue:    #1A4E66;   /* trust / authority */
+  --highlight:   #FFE9B0;   /* highlighter cream */
+  --stone:       #8A8478;   /* muted */
+  --bone:        #E0D7C7;   /* dividers / borders */
+
+  --background-color: var(--paper);
+  --section-divider-bg: var(--ink);
+
+  /* Typography */
+  --heading-font: "Fraunces", Georgia, serif;
+  --body-font:    "Inter", -apple-system, sans-serif;
+  --mono-font:    "JetBrains Mono", ui-monospace, monospace;
+  --base-font-size: 32px;
+  --text-size: 17pt;
+  --h1-size: 56pt;
+  --h2-size: 38pt;
+  --h3-size: 24pt;
+  --footnote-size: 11pt;
+
+  --text-color: var(--ink);
+  --muted-color: var(--stone);
+  --line-color: var(--bone);
+  --primary-color: var(--rust);
+  --secondary-color: var(--ink-blue);
+
+  --slide-padding: 64px;
+  --slide-padding-top: 48px;
+  --content-gap: 22px;
+  --box-radius: 4px;
+}
+
+/* =================== Base =================== */
+
+.reveal {
+  font-family: var(--body-font);
+  font-size: var(--base-font-size);
+  letter-spacing: -0.005em;
+}
+
+.reveal strong, .reveal b { font-weight: 700; }
+
+.reveal-viewport { background-color: var(--background-color); }
+
+/* Section divider background */
+.reveal-viewport.is-section-divider .slide-background.present {
+  background-color: var(--section-divider-bg) !important;
+}
+
+/* Subtle paper-grain backdrop on standard slides */
+.reveal .slides section {
+  background-image:
+    radial-gradient(circle at 14% 22%, rgba(217,83,30,0.04) 0, transparent 35%),
+    radial-gradient(circle at 88% 80%, rgba(26,78,102,0.04) 0, transparent 40%);
+}
+.reveal .slides section.section-divider { background-image: none; }
+
+/* Headings */
+.reveal h1, .reveal h2, .reveal h3, .reveal h4, .reveal h5, .reveal h6 {
+  font-family: var(--heading-font);
+  text-transform: none;
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.reveal h1 { font-size: var(--h1-size); font-weight: 800; }
+.reveal h2 { font-size: var(--h2-size); margin: 0 0 4px; font-weight: 700; }
+.reveal h3 { font-size: var(--h3-size); }
+
+.reveal p, .reveal li, .reveal td, .reveal th, .reveal blockquote {
+  font-size: var(--text-size);
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+/* Lists */
+.reveal ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 12px 0;
+}
+.reveal ul li {
+  position: relative;
+  padding-left: 28px;
+  margin-bottom: 8px;
+}
+.reveal ul li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0.55em;
+  width: 12px; height: 2px;
+  background: var(--rust);
+}
+.reveal blockquote p { font-size: inherit; }
+
+/* =================== Slide layout =================== */
+
+.reveal .slides section {
+  height: 100%;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: var(--slide-padding-top) var(--slide-padding) var(--slide-padding);
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.reveal .slides section.stack { padding: 0 !important; }
+
+.reveal .slides section > .content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: var(--content-gap);
+  text-align: left;
+  min-height: 0;
+}
+
+.reveal .slides section > .footnote {
+  position: absolute;
+  bottom: 16px;
+  left: var(--slide-padding);
+  right: var(--slide-padding);
+  font-family: var(--mono-font);
+  font-size: var(--footnote-size);
+  color: var(--stone);
+  letter-spacing: 0;
+}
+
+/* =================== Section dividers =================== */
+
+.reveal .slides section.section-divider {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+  text-align: left;
+  padding-left: 96px;
+  padding-right: 96px;
+  background: var(--ink);
+}
+.reveal .slides section.section-divider h1,
+.reveal .slides section.section-divider h2,
+.reveal .slides section.section-divider p {
+  color: var(--paper);
+}
+.reveal .slides section.section-divider h1 {
+  font-size: 88pt;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 8px 0 14px;
+  text-align: left;
+}
+.reveal .slides section.section-divider p {
+  font-size: 22pt;
+  color: var(--paper-dim);
+  max-width: 1100px;
+}
+.reveal .slides section.section-divider .part-tag {
+  font-family: var(--mono-font);
+  font-size: 13pt;
+  color: var(--rust);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+.reveal .slides section.section-divider::before {
+  content: '';
+  position: absolute;
+  top: 64px; left: 96px;
+  width: 64px; height: 4px;
+  background: var(--rust);
+}
+
+/* =================== Title slide =================== */
+
+.title-slide {
+  background: var(--ink) !important;
+}
+.title-slide h1,
+.title-slide h2,
+.title-slide p,
+.title-slide .subtitle,
+.title-slide .credit { color: var(--paper) !important; }
+
+.title-slide .eyebrow {
+  font-family: var(--mono-font);
+  font-size: 14pt;
+  color: var(--rust);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  margin-bottom: 18px;
+}
+.title-slide h1 {
+  font-size: 108pt;
+  line-height: 0.95;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+.title-slide .latin {
+  font-family: var(--heading-font);
+  font-style: italic;
+  font-size: 28pt;
+  color: var(--paper-dim) !important;
+  margin: 18px 0 0;
+}
+.title-slide .credit {
+  font-family: var(--mono-font);
+  font-size: 13pt;
+  color: var(--stone) !important;
+  margin-top: 40px;
+  letter-spacing: 0.04em;
+}
+
+/* =================== Utility classes =================== */
+
+.text-lg  { font-size: 19pt !important; }
+.text-xl  { font-size: 22pt !important; }
+.text-2xl { font-size: 26pt !important; }
+.text-3xl { font-size: 32pt !important; }
+.text-4xl { font-size: 40pt !important; }
+.text-muted { color: var(--stone) !important; }
+.text-center { text-align: center !important; }
+.text-rust  { color: var(--rust) !important; }
+.text-blue  { color: var(--ink-blue) !important; }
+.text-paper { color: var(--paper) !important; }
+.font-light { font-weight: 300; }
+.font-bold  { font-weight: 700; }
+.mono       { font-family: var(--mono-font) !important; }
+.italic     { font-style: italic; }
+.strike     { text-decoration: line-through; text-decoration-color: var(--rust); text-decoration-thickness: 3px; }
+.uppercase  { text-transform: uppercase; letter-spacing: 0.12em; }
+
+/* =================== Components =================== */
+
+/* Eyebrow / chapter label */
+.eyebrow {
+  font-family: var(--mono-font);
+  font-size: 12pt;
+  color: var(--rust);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+
+/* Highlight marker (looks like yellow highlighter) */
+.hl {
+  background: linear-gradient(180deg, transparent 55%, var(--highlight) 55%);
+  padding: 0 4px;
+}
+
+/* The recurring STAR refrain stamp */
+.demo-stamp {
+  font-family: var(--mono-font);
+  font-size: 13pt;
+  color: var(--rust);
+  letter-spacing: 0.04em;
+  border: 2px solid var(--rust);
+  padding: 8px 14px;
+  display: inline-block;
+  transform: rotate(-2deg);
+  background: var(--paper);
+  margin-top: 18px;
+}
+.demo-stamp::before { content: '// '; opacity: 0.6; }
+
+/* Pull-quote */
+.reveal blockquote {
+  border-left: 4px solid var(--rust);
+  padding: 4px 0 4px 22px;
+  margin: 18px 0;
+  font-family: var(--heading-font);
+  font-style: italic;
+  background: none;
+  box-shadow: none;
+  width: 100%;
+  max-width: none;
+  font-size: 24pt;
+  line-height: 1.25;
+}
+.reveal blockquote cite {
+  display: block;
+  margin-top: 12px;
+  font-family: var(--body-font);
+  font-style: normal;
+  font-size: 14pt;
+  color: var(--stone);
+  letter-spacing: 0.02em;
+}
+
+/* Cards / panels */
+.panel {
+  border-radius: var(--box-radius);
+  padding: 22px 26px;
+  background: var(--paper-dim);
+  border: 1px solid var(--bone);
+}
+.panel-rust {
+  background: var(--rust);
+  color: var(--paper);
+  border-color: var(--rust-deep);
+}
+.panel-rust p, .panel-rust li, .panel-rust h3 { color: var(--paper); }
+.panel-ink {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.panel-ink p, .panel-ink li, .panel-ink h3, .panel-ink strong { color: var(--paper); }
+.panel-blue {
+  background: var(--ink-blue);
+  color: var(--paper);
+  border-color: var(--ink-blue);
+}
+.panel-blue p, .panel-blue li, .panel-blue h3 { color: var(--paper); }
+.panel-cream {
+  background: var(--highlight);
+  border-color: #E6CC78;
+}
+
+/* Compact stat block */
+.stat {
+  font-family: var(--mono-font);
+  font-weight: 700;
+  font-size: 56pt;
+  color: var(--rust);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.stat-label {
+  font-family: var(--body-font);
+  font-size: 13pt;
+  color: var(--stone);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 6px;
+}
+
+/* Witness card (for "Three Witnesses" slide) */
+.witness {
+  border: 1px solid var(--bone);
+  border-top: 6px solid var(--rust);
+  padding: 22px 24px;
+  background: var(--paper);
+  border-radius: var(--box-radius);
+}
+.witness .name {
+  font-family: var(--heading-font);
+  font-weight: 700;
+  font-size: 22pt;
+  line-height: 1.1;
+}
+.witness .charge {
+  font-family: var(--mono-font);
+  font-size: 11pt;
+  color: var(--rust);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  margin: 6px 0 10px;
+}
+.witness .quote {
+  font-style: italic;
+  color: var(--ink-soft);
+  font-size: 15pt;
+  line-height: 1.35;
+}
+
+/* "Three lies" rows */
+.lie-row {
+  display: grid;
+  grid-template-columns: 80px 1fr 1.4fr;
+  gap: 18px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--bone);
+}
+.lie-row:last-child { border-bottom: none; }
+.lie-row .num {
+  font-family: var(--heading-font);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 48pt;
+  color: var(--rust);
+  line-height: 1;
+}
+.lie-row .lie {
+  font-family: var(--heading-font);
+  font-style: italic;
+  font-size: 22pt;
+  line-height: 1.2;
+}
+.lie-row .truth {
+  font-size: 15pt;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+
+/* Big number callout */
+.big-num {
+  font-family: var(--heading-font);
+  font-weight: 800;
+  font-size: 144pt;
+  line-height: 0.9;
+  color: var(--rust);
+  letter-spacing: -0.04em;
+}
+
+/* Versus split layout (used on the "wrong question" slide) */
+.versus {
+  display: grid;
+  grid-template-columns: 1fr 80px 1fr;
+  gap: 8px;
+  align-items: stretch;
+}
+.versus .vs-mark {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: var(--heading-font);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 40pt;
+  color: var(--stone);
+}
+.versus .col {
+  padding: 18px 22px;
+  border-radius: var(--box-radius);
+}
+.versus .col-wrong {
+  background: var(--paper-dim);
+  border: 1px dashed var(--rust);
+}
+.versus .col-right {
+  background: var(--highlight);
+}
+.versus .col h3 {
+  font-family: var(--mono-font);
+  font-size: 11pt;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--rust);
+  margin: 0 0 10px;
+}
+
+/* Code-style refrain */
+.code-line {
+  font-family: var(--mono-font);
+  color: var(--ink-blue);
+  font-size: 16pt;
+}
+
+/* Timeline strip */
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.timeline .step {
+  padding: 16px 18px;
+  background: var(--paper-dim);
+  border-left: 4px solid var(--bone);
+  border-radius: 0 var(--box-radius) var(--box-radius) 0;
+}
+.timeline .step.alarm {
+  border-left-color: var(--rust);
+  background: rgba(217,83,30,0.08);
+}
+.timeline .step .when {
+  font-family: var(--mono-font);
+  font-size: 12pt;
+  color: var(--rust);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  margin-bottom: 6px;
+}
+.timeline .step .what {
+  font-size: 14pt;
+  line-height: 1.35;
+}
+
+/* Recipe / numbered rule list */
+.rules { counter-reset: r; }
+.rules .rule {
+  counter-increment: r;
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--bone);
+  align-items: baseline;
+}
+.rules .rule:last-child { border-bottom: none; }
+.rules .rule::before {
+  content: counter(r, decimal-leading-zero);
+  font-family: var(--mono-font);
+  font-weight: 700;
+  font-size: 22pt;
+  color: var(--rust);
+}
+.rules .rule .title {
+  font-family: var(--heading-font);
+  font-weight: 700;
+  font-size: 20pt;
+}
+.rules .rule .body {
+  font-size: 14pt;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+
+/* Levels ladder (for the 0-5 levels slide) */
+.ladder {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  align-items: stretch;
+}
+.ladder .rung {
+  background: var(--paper-dim);
+  padding: 14px 12px;
+  border-radius: var(--box-radius);
+  border: 1px solid var(--bone);
+}
+.ladder .rung .lvl {
+  font-family: var(--mono-font);
+  font-size: 11pt;
+  color: var(--rust);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.ladder .rung .name {
+  font-family: var(--heading-font);
+  font-weight: 700;
+  font-size: 15pt;
+  margin: 6px 0 4px;
+  line-height: 1.1;
+}
+.ladder .rung .gloss {
+  font-size: 11pt;
+  color: var(--ink-soft);
+  line-height: 1.3;
+}
+.ladder .rung.dark {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.ladder .rung.dark .lvl { color: var(--rust); }
+.ladder .rung.dark .name { color: var(--paper); }
+.ladder .rung.dark .gloss { color: var(--paper-dim); }
+
+/* Big closing slide */
+.closer {
+  background: var(--ink) !important;
+}
+.closer h1, .closer p { color: var(--paper); }
+.closer .closer-quote {
+  font-family: var(--heading-font);
+  font-size: 72pt;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+.closer .closer-tag {
+  font-family: var(--mono-font);
+  font-size: 14pt;
+  color: var(--rust);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+.closer .closer-stamp {
+  font-family: var(--heading-font);
+  font-style: italic;
+  font-size: 44pt;
+  color: var(--rust);
+  margin-top: 28px;
+}
+
+/* Print-friendly muted footnote everywhere */
+.footnote a { color: var(--stone); }
+
+/* Smaller helper text */
+.small {
+  font-size: 13pt;
+  color: var(--stone);
+  font-family: var(--mono-font);
+  letter-spacing: 0.02em;
+}

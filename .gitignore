@@ -1,0 +1,7 @@
+# Local working artifacts that should not deploy to Pages
+node_modules/
+package.json
+package-lock.json
+docs/screenshots/
+docs/*.pdf
+.DS_Store
